@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Xây dựng máy tính - tạo máy tính</title>
+    <link rel="stylesheet" href="../style/header.css">
+    <link rel="stylesheet" href="../style/global.css">
+    <link rel="stylesheet" href="../style/footer.css">
+    <link rel="stylesheet" href="../style/news.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body>
+    <!--Header-->
+    <header class="global-header"></header>
+    <!-- Sticky header khi scroll -->
+    <div class="sticky-header" style="display: none; "></div>
+    
+    <header class="header-mobile active"></header>
+    <nav class="global-menu"></nav>
+    <section class="section-breadcrumb">
+        <div class="container">
+            <ol class="routing-link pb-[12px]">
+                <li><a href="./index.html">Trang chủ</a></li>
+                <li><a href="./buildPC.html">Tin tức</a></li>
+            </ol>
+        </div>
+    </section>
+    <!-- Main content -->
+    <main class="article-page">
+       <div class="container">
+            <div class="art-cat-list-group">
+                <a href="#TinCongTy" class="tab-link">Tin công ty</a>
+                <a href="#ReviewPC" class="tab-link">Review PC</a>
+                <a href="#TinCongNghe" class="tab-link">Tin công nghệ</a>
+                <a href="#TuVanBuildPC" class="tab-link">Tư vấn build pc</a>
+                <a href="#PhanMemHay" class="tab-link">Phần mềm hay</a>
+            </div>
+            <div class="article-home-box tab-content target:block" id="TinCongTy">
+                <div class="art-items-group flex">
+                    <article class="art-item">
+                        <a href="" class="art-img"><img src="../slide-show/img-new.jpg" alt=""></a>
+                        <div class="art-text">
+                            <a href="" class="art-title">
+                                <h3>BLACK FRIDAY  - DEAL XỊN QUÀ TO - GIẢM ĐẾN 30 Triệu Tại TTG SHOP</h3>
+                            </a>
+                            <time datetime=""><i class="fa-regular fa-clock"></i> 25-11-2026, 10:13 am</time>
+                        </div>
+                    </article>
+                    <article class="art-item">
+                        <a href="" class="art-img"><img src="../slide-show/img2.jpg" alt=""></a>
+                        <div class="art-text">
+                            <a href="" class="art-title">
+                                <h3>THÁNG 9 NÀY - FREESHIP TOÀN QUỐC - MUA PC KHÔNG LO PHÍ SHIP TẠI TTG SHOP</h3>
+                            </a>
+                            <time datetime=""><i class="fa-regular fa-clock"></i> 31-08-2026, 11:39 am</time>
+                        </div>
+                    </article>
+                    <article class="art-item">
+                        <a href="" class="art-img"><img src="../slide-show/img8.jpg" alt=""></a>
+                        <div class="art-text">
+                            <a href="" class="art-title">
+                                <h3>Chính sách đổi trả 10 ngày hoàn tiền 100%</h3>
+                            </a>
+                            <time datetime=""><i class="fa-regular fa-clock"></i> 22-05-2026, 4:12 pm</time>
+                        </div>
+                    </article>
+                </div>
+            </div>
+            <div class="article-home-box tab-content hidden target:block" id="ReviewPC">
+                <p class="w-full text-[20px] text-red-600 text-center font-bold py-[50px]">Tin tức đang cập nhật...</p>
+            </div>
+            <div class="article-home-box tab-content hidden target:block" id="TinCongNghe">
+                <p class="w-full text-[20px] text-red-600 text-center font-bold py-[50px]">Tin tức đang cập nhật...</p>
+            </div>
+            <div class="article-home-box tab-content hidden target:block" id="TuVanBuildPC">
+                <p class="w-full text-[20px] text-red-600 text-center font-bold py-[50px]">Tin tức đang cập nhật...</p>
+            </div>
+            <div class="article-home-box tab-content hidden target:block" id="PhanMemHay">
+                <p class="w-full text-[20px] text-red-600 text-center font-bold py-[50px]">Tin tức đang cập nhật...</p>
+            </div>
+       </div>
+    </main>
+    <!-- Support -->
+    <div class="global-support">
+        <div class="support-client">
+            <div class="container">
+                <div class="support-featured">
+                    <ul>
+                        <li>
+                            <i class="fa-solid fa-truck-fast"></i>
+                            <h3>GIAO HÀNG TOÀN QUỐC</h3>
+                            <P>Giao hàng trước, trả tiền sau COD</P>
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-box"></i>
+                            <h3>BẢO HÀNH TẬN NƠI</h3>
+                            <P>Trọn gói 36 tháng linh kiện</P>
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-arrow-rotate-left"></i>
+                            <h3>LỖI 1 ĐỔI 1</h3>
+                            <P>Đổi mới trong vòng 30 ngày</P>
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-credit-card"></i>
+                            <h3>THANH TOÁN TIỆN LỢI</h3>
+                            <P>Trả tiền mặt, chuyển khoản, trả góp 0%</P>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="fancybox__viewport inset-0 hidden">
+        <div class="fancybox__slide has-inline has-close-btn is-selected is-done">
+            <div class="buildpc-modal-popup-container fancybox__content">
+                <div class="buildpc-popup"></div>
+                <div class="close-icon text-[25px]"><i class="fa-solid fa-xmark"></i></div>
+            </div>
+        </div>
+    </div>
+    <!-- Icon Zalo button -->
+    <div id="floating-icon-10">
+        <a href="./index.html">
+            <img src="../Logo/zalo-icon.png" alt="Zalo" width="45px" height="45px">
+        </a>
+    </div>
+    <!-- Icon Messenger button -->
+    <div id="floating-icon-20">
+        <a href="./index.html">
+            <img src="../Logo/messenger-icon.png" alt="Zalo" width="45px" height="45px">
+        </a>
+    </div>
+    <!--footer-->
+    <footer class="footer"></footer>
+    <script src="../script/render/footerWeb.js"></script>
+    <script src="../script/main.js"></script>
+    <script>
+       
+    </script>
+    <script type="module" src="../script/render/buildPC.js"></script>
+    <script type="module" src="../script/render/headerWeb.js"></script>
+</body>
+</html>

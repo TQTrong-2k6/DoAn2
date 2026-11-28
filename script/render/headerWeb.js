@@ -133,7 +133,7 @@ const login = storage.get('login');
                                 </div>
                             </div>
                         </div>
-                        <a href="./index.html" class="transition-header-a__hover">Trang tin công nghệ</a>
+                        <a href="./news.html" class="transition-header-a__hover">Trang tin công nghệ</a>
                         <a href="./index.html" class="header-top__support-heading header-top__support-group">
                             <i class="fa-solid fa-gamepad"></i>
                             TƯ VẤN BUILD PC
@@ -2818,7 +2818,7 @@ const login = storage.get('login');
                     </a>
                 </span>
             </div>
-            <a href="./index.html" class="global-menu__support-item">
+            <a href="./news.html" class="global-menu__support-item">
                 <i class="global-menu__icon fa-regular fa-newspaper"></i>
                 <span>Tin tức</span>
             </a>

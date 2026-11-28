@@ -1,0 +1,88 @@
+.article-page .tab-content {
+    scroll-margin-top: 100vh;
+}
+
+.article-home-box{
+    background: #fff;
+    border-radius: 10px;
+    padding: 10px 20px;
+}
+
+.article-page 
+.art-cat-list-group a{
+    display: inline-block;
+    margin: 0 30px 20px 0;
+    font-size: 16px;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: #222;
+}
+
+.article-page .tab-content {
+    display: none;
+}
+
+.article-page:not(:has(.tab-content:target)) #TinCongTy {
+    display: block;
+}
+
+.article-page .tab-content:target {
+    display: block;
+}
+
+.art-cat-list-group .tab-link {
+    color: #333;
+    transition: all 0.3s ease;
+}
+
+.article-page:not(:has(.tab-content:target)) a[href="#TinCongTy"] {
+    color: var(--color-primary);
+}
+
+.article-page:has(.tab-content#TinCongTy:target) a[href="#TinCongTy"],
+.article-page:has(.tab-content#ReviewPC:target) a[href="#ReviewPC"],
+.article-page:has(.tab-content#TinCongNghe:target) a[href="#TinCongNghe"],
+.article-page:has(.tab-content#TuVanBuildPC:target) a[href="#TuVanBuildPC"],
+.article-page:has(.tab-content#PhanMemHay:target) a[href="#PhanMemHay"] {
+    color: var(--color-primary);
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.article-page .tab-content:target,
+.article-page:not(:has(.tab-content:target)) #TinCongTy {
+    animation: slideUp 0.4s ease forwards;
+}
+
+.article-page .art-item {
+    margin: 30px 30px 30px 0;
+    width: calc(100% / 3 - 20px);
+}
+
+.art-item .art-img {
+    display: block;
+    position: relative;
+    margin-bottom: 14px;
+    overflow: hidden;
+}
+.article-page .art-item .art-title {
+    display: block;
+    font-weight: 600;
+    line-height: 20px;
+    margin-bottom: 10px;
+}
+.article-page .art-item time {
+    display: block;
+    color: #999;
+    font-weight: 300;
+    font-size: 13px;
+}
