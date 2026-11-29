@@ -133,12 +133,12 @@ const login = storage.get('login');
                                 </div>
                             </div>
                         </div>
-                        <a href="./news.html" class="transition-header-a__hover">Trang tin công nghệ</a>
+                        <a href="./news.html#TinCongNghe" class="transition-header-a__hover">Trang tin công nghệ</a>
                         <a href="./index.html" class="header-top__support-heading header-top__support-group">
                             <i class="fa-solid fa-gamepad"></i>
                             TƯ VẤN BUILD PC
                         </a>
-                        <a href="./index.html" class="transition-header-a__hover">Phần mềm hay</a>
+                        <a href="./news.html#PhanMemHay" class="transition-header-a__hover">Phần mềm hay</a>
                     </div>
                     <div>
                         ${login
