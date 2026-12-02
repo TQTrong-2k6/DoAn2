@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Xây dựng máy tính - tạo máy tính</title>
+    <link rel="stylesheet" href="../style/bootstrap/css/bootstrap.min.css">
+    <link rel="stylesheet" href="../style/global.css">
+    <link rel="stylesheet" href="../style/InvoiceManagement.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-lg">
+            <div class="container-fluid">
+                <a class="navbar-brand" href="#"><img src="../Logo/LogoWebsite.png" width="150" alt=""></a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"><i class="fa-solid fa-bars"></i></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            Quản trị hàng hóa
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="#">Sản phẩm & linh kiện</a></li>
+                            <li><a class="dropdown-item" href="#">Nhà cung cấp</a></li>
+                            <li><a class="dropdown-item" href="#">Nhập hàng</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="#">Hóa đơn bán</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="#">Báo cáo tồn & doanh số</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="#">Thiết lập & phân quyền</a>
+                    </li>
+                </ul>
+                <form class="d-flex search" role="search">
+                    <input class="textSeach" type="search" placeholder="Nhập nội dung cần tìm" aria-label="Search"/>
+                    <button class="btn-search" type="submit"><i class="fa-solid fa-magnifying-glass"></i></button>
+                </form>
+                </div>
+            </div>
+        </nav>
+    </header>
+    <!-- Main content -->
+    <main class="manager">
+        <div class="container">
+            <div class="header-from">
+                <div class="header-main">
+                    <div class="from-manage"><h1>Quản lý sản phẩm &amp; Linh Kiện</h1></div>
+                    <div class="control">
+                        <button class="add-new"><i class="fa-regular fa-square-plus"></i> Thêm sản phẩm mới</button>
+                    </div>
+                </div>
+                <div class="header-info">
+                    <div class="header-info__manager" style="color: red;">
+                        <div class="header-titel">
+                            <h3 class="titel">Cảnh báo sắp hết</h3>
+                            <div class="header-icon" style="background-color: rgb(255, 231, 228);">
+                                <i class="fa-solid fa-triangle-exclamation"></i>
+                            </div>
+                        </div>
+                        <div class="body-info__header">
+                            <span class="info-text js-inventory-alert">10</span>
+                        </div>
+                    </div>
+                    <div class="header-info__manager" style="color: red;">
+                        <div class="header-titel">
+                            <h3 class="titel">Hết hàng trong kho</h3>
+                            <div class="header-icon" style="background-color: rgb(255, 231, 228);">
+                                <i class="fa-solid fa-exclamation"></i>
+                            </div>
+                        </div>
+                        <div class="body-info__header">
+                            <span class="info-text js-out-of-stock">13</span>
+                        </div>
+                    </div>
+                    <div class="header-info__manager">
+                        <div class="header-titel">
+                            <h3 class="titel">Ngừng kinh doanh</h3>
+                            <div class="header-icon" style="background-color: rgb(194, 247, 254); color: rgb(70, 99, 103);">
+                                <i class="fa-solid fa-ban"></i>
+                            </div>
+                        </div>
+                        <div class="body-info__header">
+                            <span class="info-text js-cease-business-operations">15</span>
+                        </div>
+                    </div>
+                    <div class="header-info__manager" style="background-color: rgb(0, 54, 60); color: white;">
+                        <div class="header-titel">
+                            <h3 class="titel">Giá trị tồn kho</h3>
+                            <div class="header-icon" style="background-color: rgba(194, 247, 254, 0.2);">
+                                <i class="fa-solid fa-warehouse"></i>
+                            </div>
+                        </div>
+                        <div class="body-info__header">
+                            <span class="info-text js-cease-business-operations">16</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="filter">
+                <div class="filter-list">
+                    <select name="" id="" class="filter-computer-components filter-list__product">
+                        <option value="">Tất cả linh kiện</option>
+                        <option value="VGA - Card Màn Hình">VGA - Card Màn Hình</option>
+                        <option value="CPU">CPU</option>
+                        <option value="Mainboard - Bo Mạch Chủ">Mainboard - Bo Mạch Chủ</option>
+                        <option value="RAM">RAM</option>
+                        <option value="GIÁ TREO MÀN HÌNH">GIÁ TREO MÀN HÌNH</option>
+                        <option value="Ổ Cứng (SSD, HDD)">Ổ Cứng (SSD, HDD)</option>
+                        <option value="Tản nhiệt">Tản nhiệt</option>
+                        <option value="Vỏ Case">Vỏ Case</option>
+                        <option value="Nguồn (PSU)">Nguồn (PSU)</option>
+                    </select>
+                </div>
+                <div class="filter-list">
+                    <select name="" id="" class="filter-brand filter-list__product">
+                        <option value="">Tất cả thương hiệu</option>
+                        <option value="ASUS">ASUS</option>
+                        <option value="COLORFUL">COLORFUL</option>
+                        <option value="Zotac">Zotac</option>
+                        <option value="AMD">AMD</option>
+                        <option value="Intel">Intel</option>
+                        <option value="ASROCK">ASROCK</option>
+                        <option value="GIGABYTE">GIGABYTE</option>
+                        <option value="MSI">MSI</option>
+                        <option value="LEXAR">LEXAR</option>
+                    </select>
+                </div>
+                <div class="filter-list">
+                    <select name="" id="" class="filter-inventory filter-list__product">
+                        <option value="">Tất cả tình trạng tồn</option>
+                        <option value="Còn hàng">Còn hàng (> 10)</option>
+                        <option value="Sắp hết hàng">Sắp hết hàng (< 10)</option>
+                        <option value="Hết hàng">Hết hàng (0)</option>
+                        <option value="Ngừng kinh doanh">Ngừng kinh doanh (EOL)</option>
+                    </select>
+                </div>
+                <div class="filter-list">
+                    <select name="" id="" class="filter-price filter-list__product">
+                        <option value="">Tất cả mức giá</option>
+                        <option value="< 5.000.000">< 5.000.000</option>
+                        <option value="5.000.000 - 10.000.000">5.000.000 - 10.000.000</option>
+                        <option value="10.000.000 - 20.000.000">10.000.000 - 20.000.000</option>
+                        <option value="20.000.000 - 40.000.00">20.000.000 - 40.000.000</option>
+                    </select>
+                </div>
+                <button class="reset-filter"><i class="fa-solid fa-rotate-left"></i> Đặt lại bộ lọc</button>
+            </div>
+            <div class="list-info" style="border-radius: 10px 10px 0 0;">
+                <table class="products-list">
+                    <colgroup>
+                        <col width = 50>
+                        <col width = 70>
+                        <col width = 400>
+                        <col width = 400>
+                        <col width = 70>
+                        <col width = 120>
+                        <col width = 50>
+                        <col width = 80>
+                        <col width = 90>
+                    </colgroup>
+                    <tbody>
+                        <tr class="text-center header-list">
+                            <td style="border-radius: 10px 0 0 0;"><input type="checkbox" value="checkAll"></td>
+                            <td>Ảnh</td>
+                            <td>Tên linh kiện & danh mục</td>
+                            <td>Thông số kỹ thuật chính</td>
+                            <td>Hãng SX</td>
+                            <td>Giá bán</td>
+                            <td>Tồn Kho</td>
+                            <td>Trạng thái</td>
+                            <td style="border-radius: 0 10px 0 0;">Thao tác</td>
+                        </tr>
+                        <tr class="text-center list-content">
+                            <td><input type="checkbox" value=""></td>
+                            <td><a href="" class="img-product"><img src="../Product Image/ComputerComponent/AMD Ryzen 5/1.png" width="40" alt=""><span>ID: 123</span></a></td>
+                            <td><a href="">Card màn hình ZOTAC GAMING GeForce RTX 5070 SOLID OC 12GB GDDR7</a></td>
+                            <td>Bộ nhớ: 8GB GDDR7, 128-bit</td>
+                            <td>Zotac</td>
+                            <td>15990000</td>
+                            <td>10</td>
+                            <td class="status">Còn hàng</td>
+                            <td><div class="operation">
+                                <button class="icon-operation js-edit"><i class="fa-solid fa-pen-to-square"></i></button>
+                                <button class="icon-operation js-see-info"><i class="fa-solid fa-eye"></i></button>
+                                <button class="icon-operation js-remove"><i class="fa-regular fa-circle-pause"></i></button>
+                            </div></td>
+                        </tr>
+                        <tr class="text-center list-content">
+                            <td><input type="checkbox" value=""></td>
+                            <td><a href="" class="img-product"><img src="../Product Image/ComputerComponent/AMD Ryzen 5/1.png" width="40" alt=""><span>ID: 123</span></a></td>
+                            <td><a href="">Card màn hình ZOTAC GAMING GeForce RTX 5070 SOLID OC 12GB GDDR7</a></td>
+                            <td>Bộ nhớ: 8GB GDDR7, 128-bit</td>
+                            <td>Zotac</td>
+                            <td>15990000</td>
+                            <td>10</td>
+                            <td class="status">Còn hàng</td>
+                            <td><div class="operation">
+                                <button class="icon-operation js-edit"><i class="fa-solid fa-pen-to-square"></i></button>
+                                <button class="icon-operation js-see-info"><i class="fa-solid fa-eye"></i></button>
+                                <button class="icon-operation js-remove"><i class="fa-regular fa-circle-pause"></i></button>
+                            </div></td>
+                        </tr>
+                        <tr class="text-center list-content">
+                            <td><input type="checkbox" value=""></td>
+                            <td><a href="" class="img-product"><img src="../Product Image/ComputerComponent/AMD Ryzen 5/1.png" width="40" alt=""><span>ID: 123</span></a></td>
+                            <td><a href="">Card màn hình ZOTAC GAMING GeForce RTX 5070 SOLID OC 12GB GDDR7</a></td>
+                            <td>Bộ nhớ: 8GB GDDR7, 128-bit</td>
+                            <td>Zotac</td>
+                            <td>15990000</td>
+                            <td>10</td>
+                            <td class="status">Còn hàng</td>
+                            <td><div class="operation">
+                                <button class="icon-operation js-edit"><i class="fa-solid fa-pen-to-square"></i></button>
+                                <button class="icon-operation js-see-info"><i class="fa-solid fa-eye"></i></button>
+                                <button class="icon-operation js-remove"><i class="fa-regular fa-circle-pause"></i></button>
+                            </div></td>
+                        </tr>
+                        <tr class="text-center list-content">
+                            <td><input type="checkbox" value=""></td>
+                            <td><a href="" class="img-product"><img src="../Product Image/ComputerComponent/AMD Ryzen 5/1.png" width="40" alt=""><span>ID: 123</span></a></td>
+                            <td><a href="">Card màn hình ZOTAC GAMING GeForce RTX 5070 SOLID OC 12GB GDDR7</a></td>
+                            <td>Bộ nhớ: 8GB GDDR7, 128-bit</td>
+                            <td>Zotac</td>
+                            <td>15990000</td>
+                            <td>10</td>
+                            <td class="status">Còn hàng</td>
+                            <td><div class="operation">
+                                <button class="icon-operation js-edit"><i class="fa-solid fa-pen-to-square"></i></button>
+                                <button class="icon-operation js-see-info"><i class="fa-solid fa-eye"></i></button>
+                                <button class="icon-operation js-remove"><i class="fa-regular fa-circle-pause"></i></button>
+                            </div></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <div class="fancybox__viewport inset-0 hidden">
+        <div class="fancybox__slide has-inline has-close-btn is-selected is-done">
+            <div class="buildpc-modal-popup-container fancybox__content">
+                
+            </div>
+        </div>
+    </div>
+    
+    <script src="../style/bootstrap/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
