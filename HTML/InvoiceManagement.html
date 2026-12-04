@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Xây dựng máy tính - tạo máy tính</title>
+    <title>Quản lý sản phẩm</title>
     <link rel="stylesheet" href="../style/bootstrap/css/bootstrap.min.css">
     <link rel="stylesheet" href="../style/global.css">
     <link rel="stylesheet" href="../style/InvoiceManagement.css">
@@ -13,18 +13,18 @@
     <header>
         <nav class="navbar navbar-expand-lg">
             <div class="container-fluid">
-                <a class="navbar-brand" href="#"><img src="../Logo/LogoWebsite.png" width="150" alt=""></a>
+                <a class="navbar-brand" href=""><img src="../Logo/LogoWebsite.png" width="150" alt=""></a>
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
                     <span class="navbar-toggler-icon"><i class="fa-solid fa-bars"></i></span>
                 </button>
                 <div class="collapse navbar-collapse" id="navbarSupportedContent">
                 <ul class="navbar-nav me-auto mb-2 mb-lg-0">
                     <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        <a class="nav-link dropdown-toggle" href="InvoiceManagement.html" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                             Quản trị hàng hóa
                         </a>
                         <ul class="dropdown-menu">
-                            <li><a class="dropdown-item" href="#">Sản phẩm & linh kiện</a></li>
+                            <li><a class="dropdown-item" href="InvoiceManagement.html">Sản phẩm & linh kiện</a></li>
                             <li><a class="dropdown-item" href="#">Nhà cung cấp</a></li>
                             <li><a class="dropdown-item" href="#">Nhập hàng</a></li>
                         </ul>
@@ -66,7 +66,7 @@
                             </div>
                         </div>
                         <div class="body-info__header">
-                            <span class="info-text js-inventory-alert">10</span>
+                            <span class="info-text js-inventory-alert">0</span>
                         </div>
                     </div>
                     <div class="header-info__manager" style="color: red;">
@@ -77,7 +77,7 @@
                             </div>
                         </div>
                         <div class="body-info__header">
-                            <span class="info-text js-out-of-stock">13</span>
+                            <span class="info-text js-out-of-stock">0</span>
                         </div>
                     </div>
                     <div class="header-info__manager">
@@ -88,7 +88,7 @@
                             </div>
                         </div>
                         <div class="body-info__header">
-                            <span class="info-text js-cease-business-operations">15</span>
+                            <span class="info-text js-cease-business-operations">0</span>
                         </div>
                     </div>
                     <div class="header-info__manager" style="background-color: rgb(0, 54, 60); color: white;">
@@ -99,7 +99,7 @@
                             </div>
                         </div>
                         <div class="body-info__header">
-                            <span class="info-text js-cease-business-operations">16</span>
+                            <span class="info-text js-inventory-value">0</span>
                         </div>
                     </div>
                 </div>
@@ -155,103 +155,22 @@
             </div>
             <div class="list-info" style="border-radius: 10px 10px 0 0;">
                 <table class="products-list">
-                    <colgroup>
-                        <col width = 50>
-                        <col width = 70>
-                        <col width = 400>
-                        <col width = 400>
-                        <col width = 70>
-                        <col width = 120>
-                        <col width = 50>
-                        <col width = 80>
-                        <col width = 90>
-                    </colgroup>
-                    <tbody>
-                        <tr class="text-center header-list">
-                            <td style="border-radius: 10px 0 0 0;"><input type="checkbox" value="checkAll"></td>
-                            <td>Ảnh</td>
-                            <td>Tên linh kiện & danh mục</td>
-                            <td>Thông số kỹ thuật chính</td>
-                            <td>Hãng SX</td>
-                            <td>Giá bán</td>
-                            <td>Tồn Kho</td>
-                            <td>Trạng thái</td>
-                            <td style="border-radius: 0 10px 0 0;">Thao tác</td>
-                        </tr>
-                        <tr class="text-center list-content">
-                            <td><input type="checkbox" value=""></td>
-                            <td><a href="" class="img-product"><img src="../Product Image/ComputerComponent/AMD Ryzen 5/1.png" width="40" alt=""><span>ID: 123</span></a></td>
-                            <td><a href="">Card màn hình ZOTAC GAMING GeForce RTX 5070 SOLID OC 12GB GDDR7</a></td>
-                            <td>Bộ nhớ: 8GB GDDR7, 128-bit</td>
-                            <td>Zotac</td>
-                            <td>15990000</td>
-                            <td>10</td>
-                            <td class="status">Còn hàng</td>
-                            <td><div class="operation">
-                                <button class="icon-operation js-edit"><i class="fa-solid fa-pen-to-square"></i></button>
-                                <button class="icon-operation js-see-info"><i class="fa-solid fa-eye"></i></button>
-                                <button class="icon-operation js-remove"><i class="fa-regular fa-circle-pause"></i></button>
-                            </div></td>
-                        </tr>
-                        <tr class="text-center list-content">
-                            <td><input type="checkbox" value=""></td>
-                            <td><a href="" class="img-product"><img src="../Product Image/ComputerComponent/AMD Ryzen 5/1.png" width="40" alt=""><span>ID: 123</span></a></td>
-                            <td><a href="">Card màn hình ZOTAC GAMING GeForce RTX 5070 SOLID OC 12GB GDDR7</a></td>
-                            <td>Bộ nhớ: 8GB GDDR7, 128-bit</td>
-                            <td>Zotac</td>
-                            <td>15990000</td>
-                            <td>10</td>
-                            <td class="status">Còn hàng</td>
-                            <td><div class="operation">
-                                <button class="icon-operation js-edit"><i class="fa-solid fa-pen-to-square"></i></button>
-                                <button class="icon-operation js-see-info"><i class="fa-solid fa-eye"></i></button>
-                                <button class="icon-operation js-remove"><i class="fa-regular fa-circle-pause"></i></button>
-                            </div></td>
-                        </tr>
-                        <tr class="text-center list-content">
-                            <td><input type="checkbox" value=""></td>
-                            <td><a href="" class="img-product"><img src="../Product Image/ComputerComponent/AMD Ryzen 5/1.png" width="40" alt=""><span>ID: 123</span></a></td>
-                            <td><a href="">Card màn hình ZOTAC GAMING GeForce RTX 5070 SOLID OC 12GB GDDR7</a></td>
-                            <td>Bộ nhớ: 8GB GDDR7, 128-bit</td>
-                            <td>Zotac</td>
-                            <td>15990000</td>
-                            <td>10</td>
-                            <td class="status">Còn hàng</td>
-                            <td><div class="operation">
-                                <button class="icon-operation js-edit"><i class="fa-solid fa-pen-to-square"></i></button>
-                                <button class="icon-operation js-see-info"><i class="fa-solid fa-eye"></i></button>
-                                <button class="icon-operation js-remove"><i class="fa-regular fa-circle-pause"></i></button>
-                            </div></td>
-                        </tr>
-                        <tr class="text-center list-content">
-                            <td><input type="checkbox" value=""></td>
-                            <td><a href="" class="img-product"><img src="../Product Image/ComputerComponent/AMD Ryzen 5/1.png" width="40" alt=""><span>ID: 123</span></a></td>
-                            <td><a href="">Card màn hình ZOTAC GAMING GeForce RTX 5070 SOLID OC 12GB GDDR7</a></td>
-                            <td>Bộ nhớ: 8GB GDDR7, 128-bit</td>
-                            <td>Zotac</td>
-                            <td>15990000</td>
-                            <td>10</td>
-                            <td class="status">Còn hàng</td>
-                            <td><div class="operation">
-                                <button class="icon-operation js-edit"><i class="fa-solid fa-pen-to-square"></i></button>
-                                <button class="icon-operation js-see-info"><i class="fa-solid fa-eye"></i></button>
-                                <button class="icon-operation js-remove"><i class="fa-regular fa-circle-pause"></i></button>
-                            </div></td>
-                        </tr>
-                    </tbody>
+                    
                 </table>
+                <div class="pagination-list"></div>
             </div>
         </div>
     </main>
 
     <div class="fancybox__viewport inset-0 hidden">
         <div class="fancybox__slide has-inline has-close-btn is-selected is-done">
-            <div class="buildpc-modal-popup-container fancybox__content">
+            <div class="view-edit fancybox__content">
                 
             </div>
         </div>
     </div>
     
     <script src="../style/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script type="module" src="../script/render/InvoiceManagement.js"></script>
 </body>
 </html>
