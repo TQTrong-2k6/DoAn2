@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản lý nhà cung cấp</title>
+    <link rel="stylesheet" href="../style/bootstrap/css/bootstrap.min.css">
+    <link rel="stylesheet" href="../style/global.css">
+    <link rel="stylesheet" href="../style/Manage.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-lg">
+            <div class="container-fluid">
+                <a class="navbar-brand" href=""><img src="../Logo/LogoWebsite.png" width="150" alt=""></a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"><i class="fa-solid fa-bars"></i></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="InvoiceManagement.html" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            Quản trị hàng hóa
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="InvoiceManagement.html">Sản phẩm & linh kiện</a></li>
+                            <li><a class="dropdown-item" href="#">Nhà cung cấp</a></li>
+                            <li><a class="dropdown-item" href="#">Nhập hàng</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="#">Hóa đơn bán</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="#">Báo cáo tồn & doanh số</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="#">Thiết lập & phân quyền</a>
+                    </li>
+                </ul>
+                <form class="d-flex search" role="search">
+                    <input class="textSeach" type="search" placeholder="Nhập nội dung cần tìm" aria-label="Search"/>
+                    <button class="btn-search" type="submit"><i class="fa-solid fa-magnifying-glass"></i></button>
+                </form>
+                </div>
+            </div>
+        </nav>
+    </header>
+    <!-- Main content -->
+    <main class="manager">
+        <div class="container">
+            <div class="header-from">
+                <div class="header-main">
+                    <div class="from-manage"><h1>Quản lý nhà cung cấp</h1></div>
+                    <div class="control">
+                        <button class="add-new"><i class="fa-regular fa-square-plus"></i> Thêm nhà cung cấp</button>
+                    </div>
+                </div>
+                <div class="header-info">
+                    <div class="header-info__manager">
+                        <div class="header-titel">
+                            <h3 class="titel">Tổng đối tác</h3>
+                            <div class="header-icon" style="background-color: rgb(229, 231, 235)">
+                                <i class="fa-solid fa-triangle-exclamation"></i>
+                            </div>
+                        </div>
+                        <div class="body-info__header">
+                            <span class="info-text js-inventory-alert">10</span>
+                            <span style="color: rgb(0, 88, 188); font-size: 9px; font-weight: 500;">DOANH NGHIỆP</span>
+                        </div>
+                    </div>
+                    <div class="header-info__manager" style="color: red;">
+                        <div class="header-titel">
+                            <h3 class="titel">GIÁ TRỊ NHẬP THÁNG</h3>
+                            <div class="header-icon" style="background-color: rgb(255, 231, 228);">
+                                <i class="fa-solid fa-exclamation"></i>
+                            </div>
+                        </div>
+                        <div class="body-info__header">
+                            <span class="info-text js-out-of-stock">0</span>
+                        </div>
+                    </div>
+                    <div class="header-info__manager">
+                        <div class="header-titel">
+                            <h3 class="titel">CÔNG NỢP CẦN TRẢ</h3>
+                            <div class="header-icon" style="background-color: rgb(194, 247, 254); color: rgb(70, 99, 103);">
+                                <i class="fa-solid fa-ban"></i>
+                            </div>
+                        </div>
+                        <div class="body-info__header">
+                            <span class="info-text js-cease-business-operations">0</span>
+                        </div>
+                    </div>
+                    <div class="header-info__manager" style="background-color: rgb(0, 54, 60); color: white;">
+                        <div class="header-titel">
+                            <h3 class="titel">ĐANG HỢP TÁC</h3>
+                            <div class="header-icon" style="background-color: rgba(194, 247, 254, 0.2);">
+                                <i class="fa-solid fa-warehouse"></i>
+                            </div>
+                        </div>
+                        <div class="body-info__header">
+                            <span class="info-text js-inventory-value">0</span>
+                        </div>
+                    </div>
+                    <div class="header-info__manager" style="background-color: rgb(0, 54, 60); color: white;">
+                        <div class="header-titel">
+                            <h3 class="titel">NGỪNG HỢP TÁC</h3>
+                            <div class="header-icon" style="background-color: rgba(194, 247, 254, 0.2);">
+                                <i class="fa-solid fa-warehouse"></i>
+                            </div>
+                        </div>
+                        <div class="body-info__header">
+                            <span class="info-text js-inventory-value">0</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="filter">
+                <div class="filter-list">
+                    <select name="" id="" class="filter-computer-components filter-list__product">
+                        <option value="">Tất cả nhà cung cấp</option>
+                        <option value="Đang hợp tác">Đang hợp tác</option>
+                        <option value="Ngừng hợp tác">Ngừng hợp tác</option>
+                    </select>
+                </div>
+                <button class="reset-filter"><i class="fa-solid fa-rotate-left"></i> Đặt lại bộ lọc</button>
+            </div>
+            <div class="list-info" style="border-radius: 10px 10px 0 0;">
+                <table class="products-list">
+                    <colgroup>
+                        <col width = 100>
+                        <col width = 400>
+                        <col width = 400>
+                        <col width = 70>
+                        <col width = 120>
+                        <col width = 50>
+                        <col width = 90>
+                    </colgroup>
+                    <tbody>
+                        <tr class="text-center header-list">
+                            <td style="border-radius: 10px 0 0 0;">Mã nhà cung cấp</td>
+                            <td>Tên nhà cung cấp</td>
+                            <td>Đại diện liên hệ</td>
+                            <td>Hãng SX</td>
+                            <td>Công nợ hiện tại</td>
+                            <td>Trạng thái</td>
+                            <td style="border-radius: 0 10px 0 0;">Thao tác</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="pagination-list"></div>
+            </div>
+        </div>
+    </main>
+
+    <div class="fancybox__viewport inset-0 hidden">
+        <div class="fancybox__slide has-inline has-close-btn is-selected is-done">
+            <div class="view-edit fancybox__content">
+                
+            </div>
+        </div>
+    </div>
+    
+    <script src="../style/bootstrap/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>

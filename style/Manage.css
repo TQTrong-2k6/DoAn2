@@ -397,3 +397,10 @@ body{
 .status--eol { 
     color: #6b7280; 
 }
+
+/* Nhà cung cấp */
+.body-info__header{
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+}
