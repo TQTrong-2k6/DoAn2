@@ -417,3 +417,103 @@ body{
 .status--stopped { 
     color: #6b7280; 
 }
+
+
+
+
+/* Quản lý nhân viên */
+.company-personnel{
+    font-size: 12px;
+    display: flex;
+    padding: 5px 11px;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #f6f7f8;
+    border-radius: 10px;
+    margin: 10px 15px 0;
+}
+.inactive-units{
+    color: #d93025;
+}
+.personnel-management
+.header-info__manager{
+    width: 320px;
+}
+.all-role{
+    display: flex;
+    justify-content: space-between;
+    margin: 10px 20px 0;
+    font-weight: 500;
+    font-size: 11px;
+}
+.role-style{
+    padding: 5px 10px;
+    border-radius: 5px;
+}
+.role-admin{
+    background-color: #f5cfcc;
+    color: #d93025;
+}
+.role-support{
+    background-color: #aeddff;
+    color: blue;
+}
+.role-warehouse{
+    background-color: rgb(198, 229, 233);
+    color: rgb(74, 104, 107);
+}
+.personnel-management 
+.personnel-management__from-header{
+    justify-content: flex-start;
+    gap: 40px;
+}
+.avatar-img { 
+    width: 50px; 
+    height: 50px; 
+    border-radius: 50%; 
+    object-fit: cover; 
+}
+.avatar-empty { 
+    display: inline-flex; 
+    align-items: center; 
+    justify-content: center;
+    width: 50px; 
+    height: 50px; 
+    border-radius: 50%; 
+    background: #e5e7eb; 
+    color: #6b7280; 
+}
+.pf-avatar-img { 
+    width: 80px; 
+    height: 80px; 
+    border-radius: 50%; 
+    object-fit: cover; 
+}
+.pf-avatar .avatar-empty { 
+    width: 80px; 
+    height: 80px; 
+    font-size: 28px; 
+}
+.pf-avatar .pf-img img { 
+    height: auto; 
+}
+.pv-avatar { 
+    display: flex; 
+    justify-content: center; 
+    margin-bottom: 12px; 
+}
+.pv-avatar .avatar-empty { 
+    width: 80px; 
+    height: 80px; 
+    font-size: 28px; 
+}
+
+.current-company__personnel.is-clickable, 
+.inactive-units.is-clickable { 
+    cursor: pointer; 
+}
+.current-company__personnel.is-active, 
+.inactive-units.is-active { 
+    font-weight: 700; 
+    text-decoration: underline; 
+}
