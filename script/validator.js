@@ -181,3 +181,5 @@ function Validator(formSelector){
         }
     }
 }
+
+window.Validator = Validator
