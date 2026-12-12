@@ -143,7 +143,7 @@ const login = storage.get('login');
                     <div>
                         ${login
                             ? (login.isLoggedIn
-                                ? `<p>Xin chào: ${login.user} <span>|</span> <span class="logout" onclick="logout()">Đăng xuất</span></p>`
+                                ? `<p>Xin chào: <a href="./personalProfile.html?id=${login.idUser}" class="personal-information">${login.user}</a> <span>|</span> <span class="logout" onclick="logout()">Đăng xuất</span></p>`
                                 : `<a href="./register.html" class="transition-header-a__hover">Đăng ký</a>
                                     <span>|</span>
                                     <a href="./login.html" class="transition-header-a__hover">Đăng nhập</a>`)
@@ -2129,7 +2129,7 @@ const login = storage.get('login');
             <div class="global-menu__header-left">
                 ${login
                     ? (login.isLoggedIn
-                        ? `<p>Xin chào: ${login.user}`
+                        ? `<p>Xin chào: <a href="./personalProfile.html?id=${login.idUser}" class="personal-information">${login.user}</a>`
                         : `<i class="fa-regular fa-circle-user" style="font-size: 32px;"></i>
                             <a href="./register.html">Đăng ký</a>
                             /
