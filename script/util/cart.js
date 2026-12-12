@@ -1,5 +1,6 @@
 import storage from "./storage.js";
 import BASE_URL from "../config.js";
+import './orderSuccess.js'
 
 const observer = new MutationObserver(() => {
     if (document.querySelector('.js-header-cart-amount')) {
