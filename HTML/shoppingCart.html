@@ -80,32 +80,6 @@
     <footer class="footer"></footer>
     <script src="../script/render/footerWeb.js"></script>
     <script src="../script/main.js"></script>
-    <script src="../script/validator.js"></script>
-    <script>
-        const formEl = document.querySelector('#shoppingCart-form');
-
-        if (formEl) {
-            const form = new Validator('#shoppingCart-form');
-
-            // Không validate khi blur (Validator gán bằng thuộc tính nên gán null là gỡ được)
-            formEl.querySelectorAll('[name][rules]').forEach(input => {
-                input.onblur = null;
-            });
-
-            form.onSubmit = async (formData) => {
-                console.log(formData);
-            };
-
-            // Các nút không phải type="submit" thì kích hoạt submit thủ công
-            formEl.addEventListener('click', (e) => {
-                const btn = e.target.closest('.payinsall, .bk-btn-installment, .bk-btn-installment-amigo');
-                if (!btn) return;
-
-                e.preventDefault();
-                formEl.requestSubmit();
-            });
-        }
-    </script>
     <script type="module" src="../script/render/shoppingCart.js"></script>
     <script type="module" src="../script/render/headerWeb.js"></script>
 </body>

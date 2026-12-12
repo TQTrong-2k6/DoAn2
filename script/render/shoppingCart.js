@@ -1,17 +1,24 @@
+import BASE_URL from '../config.js'
 import { attach } from '../store.js';
 import shoppingCart from "../component/mainShoppingCart.js"
 import storage from '../util/storage.js';
 import clampQuantity from "../util/clampQuantity.js"
+import { addData } from '../fetch.js';
+import showOrderSuccess from '../util/orderSuccess.js';
+import '../validator.js'
 
 const fmt = n => Math.round(n).toLocaleString('vi-VN');
 
 function loadData(){
     attach(shoppingCart, '.cart-page')
+    const validator = new Validator('#shoppingCart-form')
+    validator.onSubmit = order
 }
 
 loadData()
 
 const getCart = () => storage.get('cart') || [];
+const getUser = () => storage.get('login') || {};
 
 function saveCart(cart){
     if (cart.length) {
@@ -56,6 +63,11 @@ document.addEventListener('click', (e) => {
     if (remove) {
         const row = remove.closest('tr');
         if (row) removeProduct(row);
+        return;
+    }
+
+    if(e.target.closest('.js-order')){
+        order();
         return;
     }
 
@@ -115,5 +127,59 @@ function removeProduct(row){
         renderEmpty();
     } else {
         updateTotals(cart);
+    }
+}
+
+async function order(values){   
+    if(!getUser()){
+        alert("Vui lòng đăng nhập đẻ tiếp tục!")
+        return;
+    } 
+
+    const cart = getCart();
+    if (!cart.length) return renderEmpty();
+
+    const note = document.querySelector('#js-cart-note');
+    const district = document.querySelector('#js-district-holder');
+    const agreed = document.querySelector('#shoppingCart-form input[type="checkbox"]').checked;
+
+    // Validator không kiểm tra select và checkbox này nên kiểm tra thêm
+    const errors = [];
+    if (values['user_info[province]'] === '0') errors.push('Vui lòng chọn Tỉnh/Thành phố.');
+    if (district.options.length > 1 && district.value === '0') errors.push('Vui lòng chọn Quận/Huyện.');
+    if (!agreed) errors.push('Bạn cần đồng ý với điều kiện giao dịch.');
+    note.textContent = errors.join(' ');
+    if (errors.length) return;
+
+    const bill = {
+        customer: {
+            idUser: getUser().idUser,
+            name: values['user_info[name]'].trim(),
+            mobile: values['user_info[mobile]'].trim(),
+            email: values['user_info[email]'].trim(),
+            address: values['user_info[address]'].trim(),
+            province: values['user_info[province]'],
+            district: district.value === '0' ? '' : district.value,
+            note: values['user_info[note]'].trim(),
+        },
+        items: cart.map(({ id, table, name, image, price, quantity, guarantee }) =>
+            ({ id, table, name, image, price, quantity, guarantee })),
+        total: cartTotal(cart),
+        status: 'Chờ xác nhận',
+        createdAt: new Date().toISOString(),
+    };
+
+    const button = document.querySelector('.js-order');
+    button.disabled = true;   // tránh tạo 2 đơn
+    try {
+        const saved = await addData(BASE_URL, 'bill', bill);
+
+        // chỉ xóa giỏ khi đã lưu đơn thành công
+        localStorage.removeItem('cart');
+        showOrderSuccess(document.querySelector('.cart-page'), saved);
+    } catch (error) {
+        console.error(error);
+        button.disabled = false;
+        alert('Đặt hàng thất bại, vui lòng kiểm tra json-server và thử lại.');
     }
 }

@@ -21742,5 +21742,7 @@
       "status": "Đang hoạt động"
     }
   ],
+  "bill": [
+  ],
   "$schema": "./node_modules/json-server/schema.json"
 }

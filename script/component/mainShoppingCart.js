@@ -259,8 +259,8 @@ export default function shoppingCart(){
                         <a class="export">
                             <i class="fa fa-file-excel-o"></i> Tải file excel
                         </a>
-                        <button type="submit" style="font-size: 15px;"><i class="fa-solid fa-check"></i> ĐẶT HÀNG</button>
-                        <a class="bk-payinsall payinsall">
+                        <button class="js-order" type="submit" style="font-size: 15px;"><i class="fa-solid fa-check"></i> ĐẶT HÀNG</button>
+                        <a class="bk-payinsall payinsall js-order">
                             <b style="font-weight: 600;">
                             <i class="fa fa-credit-card border-0" style="margin-right: 4px;"></i> TRẢ GÓP QUA HỒ SƠ
                             </b>
@@ -269,10 +269,10 @@ export default function shoppingCart(){
                     </div>
                     <div class="bk-btn">
                         <div class="bk-btn-box">
-                            <button class="bk-btn-installment" style="display: inline-block;background-color: #288ad6 !important;color: #ffffff !important" type="button" data-click-event-attached="true">
+                            <button class="bk-btn-installment js-order" style="display: inline-block;background-color: #288ad6 !important;color: #ffffff !important" type="button" data-click-event-attached="true">
                                 <strong>Trả góp qua thẻ</strong><span>Visa, Master, JCB </span>
                             </button>
-                            <button class="bk-btn-installment-amigo" style="display: inline-block;background-color: #f1eb1f !important;color: #235d97 !important" type="button" data-click-event-attached="true">
+                            <button class="bk-btn-installment-amigo js-order" style="display: inline-block;background-color: #f1eb1f !important;color: #235d97 !important" type="button" data-click-event-attached="true">
                                 <strong>Mua Ngay - Trả Sau</strong><span class="d-flex align-item-center" style="justify-content: center;"></span>
                             </button>
                         </div>

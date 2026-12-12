@@ -30,9 +30,9 @@ a{
     cursor: pointer;
 }
 a{
-        text-decoration: none;
-        color: inherit;
-    }
+    text-decoration: none;
+    color: inherit;
+}
 td, th{
     border: revert-layer;
     padding: revert-layer;
@@ -163,6 +163,10 @@ button{
     .section-breadcrumb{
         margin-top: 125px;
     }
+}
+
+.personal-information:hover{
+    text-decoration: underline #fff;
 }
 
 
@@ -308,4 +312,129 @@ button{
     .p-status.p-pc{
         display: none;
     }
+}
+
+/* animation thêm vào giỏ hàng + thanh toán đơn hàng */
+.fx-success { 
+    position: relative; 
+    text-align: center; 
+}
+.fx-success svg.check {
+    width: 110px; 
+    height: 110px;
+    margin: 0 auto 20px; 
+    display: block;
+    fill: none; 
+    stroke: #16a34a; 
+    stroke-width: 5; 
+    stroke-linecap: round; 
+    stroke-linejoin: round; 
+}
+.fx-success .check circle { 
+    stroke-dasharray: 289; 
+    stroke-dashoffset: 289; 
+    animation: fx-draw .7s ease-out forwards; 
+}
+.fx-success .check path { 
+    stroke-dasharray: 70; 
+    stroke-dashoffset: 70; 
+    animation: fx-draw .4s .65s ease-out forwards; 
+}
+.fx-success .info { 
+    opacity: 0; 
+    animation: fx-up .5s .95s ease-out forwards; 
+}
+.fx-success h2 { 
+    font-size: 24px; 
+    font-weight: 700; 
+    margin-bottom: 8px; 
+}
+.fx-success .home { 
+    display: inline-block; 
+    margin-top: 20px; 
+    color: #dc2626; 
+    font-weight: 600; 
+}
+.fx-success .confetti { 
+    position: absolute; 
+    top: 120px; 
+    left: 50%; 
+    width: 8px; 
+    height: 14px;
+    opacity: 0;
+    animation: fx-burst 1.3s .8s cubic-bezier(.15,.7,.4,1) forwards; }
+
+/* Trang thanh toán */
+.fx-page { 
+    overflow: hidden;
+    padding: 70px 16px 80px; 
+}
+
+/* Popup khi thêm vào giỏ: không chặn thao tác chuột */
+.fx-toast { 
+    position: fixed; 
+    top: 50%; 
+    left: 50%; 
+    transform: translate(-50%, -50%); 
+    z-index: 100000;
+    width: min(320px, 90vw); 
+    padding: 30px 20px; 
+    background: #fff; 
+    color: #222;
+    border-radius: 14px;
+    box-shadow: 0 12px 40px rgba(0,0,0,.25); 
+    pointer-events: none; 
+}
+
+@keyframes fx-draw { 
+    to { 
+        stroke-dashoffset: 0; 
+    } 
+}
+@keyframes fx-up { 
+    from {
+        opacity: 0; 
+        transform: translateY(14px); 
+    } 
+    to { 
+        opacity: 1; 
+        transform: none; 
+    } 
+}
+@keyframes fx-burst {
+    0% { 
+        opacity: 1; 
+        transform: translate(0, 0) rotate(0); 
+    }
+
+    100% { 
+        opacity: 0; 
+        transform: translate(var(--x), var(--y)) rotate(var(--r)); 
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .fx-success * { 
+        animation-duration: .01s !important; 
+        animation-delay: 0s !important; 
+    }
+    .fx-success .confetti { 
+        display: none; 
+    }
+}
+/* Làm mờ nền khi popup đang hiện */
+body:has(> .fx-toast)::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 99999;          /* thấp hơn popup (100000) */
+    background: rgba(0, 0, 0, .35);
+    backdrop-filter: blur(5px);
+    pointer-events: none;    /* vẫn bấm được phía sau */
+    animation: fx-fade .25s ease-out;
+}
+
+@keyframes fx-fade { 
+    from { 
+        opacity: 0; 
+    } 
 }

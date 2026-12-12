@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng ký</title>
+    <link rel="stylesheet" href="../style/header.css">
+    <link rel="stylesheet" href="../style/global.css">
+    <link rel="stylesheet" href="../style/footer.css">
+    <link rel="stylesheet" href="../style/personalProfile.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body>
+    <!--Header-->
+    <header class="global-header"></header>
+    <!-- Sticky header khi scroll -->
+    <div class="sticky-header" style="display: none; "></div>
+    
+    <header class="header-mobile active"></header>
+    <nav class="global-menu"></nav>
+    <section class="section-breadcrumb">
+        <div class="container">
+            <ol class="routing-link">
+                <li><a href="./index.html">Trang chủ</a></li>
+                <li><a href="personalProfile.html">Hồ sơ cá nhân</a></li>
+            </ol>
+        </div>
+    </section>
+    <!-- Main content -->
+    <main class="content">
+       <div class="container">
+            <div class="profile-module mt-[20px] relative">
+                <div class="profile-module__left">
+                    <div class="main-info  bg-[var(--color-secondary)] text-white rounded-[10px] p-[10px_20px]">
+                        <h3 class="customer-name text-[18px] font-bold">Nguyễn Minh Vũ</h3>
+                        <span class="email-customer text-[#e3e3e3] text-[12px]">choquanly@gmail.com</span>
+                    </div>
+                    <div class="display-nav mt-[10px] bg-white p-[10px_10px] rounded-[10px]">
+                        <div class="main-profile link-interface font-medium rounded-[5px] bg-[var(--color-primary)] text-white "><a href="#infoCustomer" class="link-info__customer pl-[5px]"><i class="fa-solid fa-user"></i> Hồ sơ cá nhân</a></div>
+                        <div class="change-pass link-interface font-medium rounded-[5px]"><a href="#changePass" class="link-pasword pl-[5px]"><i class="fa-solid fa-shield"></i> Đổi mật khẩu & Bảo mật</a></div>
+                        <div class="order-history link-interface font-medium rounded-[5px]"><a href="#orderHistory" class="link-order-history pl-[5px]"><i class="fa-solid fa-file-invoice-dollar"></i> Lịch sử đơn hàng</a></div>
+                        <div class="order-history link-interface font-medium border-t border-[#e3e3e3]">
+                            <span class="pl-[5px] text-red-600 cursor-pointer">
+                                <i class="fa-solid fa-arrow-right-from-bracket"></i> Đăng xuất
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                <div class="profile-module__right">
+                    <div id="infoCustomer">
+                        <h2 class="text-[25px] font-semibold">Thông Tin Cá Nhân</h2>
+                        <form action="" method="POST" class="info-customer__form gap-[20px] grid grid-cols-2 bg-white p-[20px_15px] rounded-[10px] mt-[10px]" id="register-form">
+                            <div class="form-group">
+                                <label for="fullname" class="form-label">Họ và Tên</label>
+                                <input id="fullname" name="fullname" rules="required" type="text" placeholder="VD: Nguyễn Minh Vũ" class="form-control">
+                                <span class="form-message"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="phoneNo" class="form-label">Số Điện Thoại</label>
+                                <input id="phoneNo" name="phoneNo" rules="required" type="text" placeholder="VD: 0987654321" class="form-control">
+                                <span class="form-message"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="email" class="form-label">Email</label>
+                                <input id="email" name="email" rules="required|email" type="text" placeholder="VD: email@domain.com" class="form-control">
+                                <span class="form-message"></span>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="gender" class="form-label">Giới tính</label>
+                                <div class="from-radio flex flex-row gap-[20px]">
+                                    <label class="flex items-center justify-center"><input type="radio" name="gender" value="male"> <span class="ml-[03px]">Nam</span></label>
+                                    <label class="flex items-center justify-center"><input type="radio" name="gender" value="female"> <span class="ml-[03px]">Nữ</span></label>
+                                    <label class="flex items-center justify-center"><input type="radio" name="gender" value="other"> <span class="ml-[03px]">Khác</span></label>
+                                </div>
+                                <span class="form-message"></span>
+                            </div>
+                            <div class=""></div>
+                            <button class="form-submit max-w-[150px] p-[8px_10px] bg-[var(--color-primary)] rounded-[5px] text-white ml-[auto]"><i class="fa-solid fa-file-invoice"></i> Lưu Thay Đổi</button>
+                        </form>
+                    </div>
+                    <div id="changePass">
+                        <h2 class="text-[25px] font-semibold bg-[var(--color-secondary)] p-[20px_10px] rounded-[10px_10px_0_0] text-white">Đổi mật khẩu & Bảo mật</h2>
+                        <div class="gap-[20px] grid grid-cols-2 bg-white p-[20px_10px] rounded-[0_0_10px_10px]">
+                            <div class="form-group">
+                                <label for="current_password" class="form-label">Mật khẩu hiện tại</label>
+                                <input id="current_password" name="current_password" rules="required|min:6|checkPassword" type="password" placeholder="Nhập mật khẩu" class="form-control">
+                                <span class="form-message"></span>
+                            </div>
+                            <div></div>
+                            <div class="form-group">
+                                <label for="new_password" class="form-label">Nhập mật khẩu mới</label>
+                                <input id="new_password" name="new_password" rules="required|isConfirmed:#password" data-ignore placeholder="Nhập lại mật khẩu" type="password" class="form-control">
+                                <span class="form-message"></span>
+                            </div>
+                            <div class="form-group">
+                                <label for="new_password_confirmation" class="form-label">Nhập lại mật khẩu mới</label>
+                                <input id="new_password_confirmation" name="new_password_confirmation" rules="required|isConfirmed:#password" data-ignore placeholder="Nhập lại mật khẩu" type="password" class="form-control">
+                                <span class="form-message"></span>
+                            </div>
+                            <div></div>
+                            <button class="form-submit max-w-[150px] p-[8px_10px] bg-[var(--color-secondary)] rounded-[5px] text-white ml-[auto]"><i class="fa-solid fa-arrow-rotate-left"></i> Đổi mật khẩu</button>
+                        </div>
+                    </div>
+                    <div id="orderHistory" class="bg-white p-[20px_10px] rounded-[10px]">
+                        <h2 class="text-[25px] font-semibold mb-[20px]">Đơn hàng gần đây</h2>
+                        <table class="order-list">
+                            <colgroup>
+                                <col width = 100>
+                                <col width = 300>
+                                <col width = 200>
+                                <col width = 150>
+                                <col width = 100>
+                            </colgroup>
+                            <tbody>
+                                <tr class="text-center bg-[var(--color-primary)] text-[15px] font-semibold text-white">
+                                    <td style="border-radius: 10px 0 0 0;">Mã đơn hàng</td>
+                                    <td>Sản phẩm</td>
+                                    <td>Tổng tiền</td>
+                                    <td>Trạng thái & Bảo hành</td>
+                                    <td style="border-radius: 0 10px 0 0;">Thao tác</td>
+                                </tr>
+                                <tr class="text-center text-[14px]">
+                                    <td>12345678</td>
+                                    <td class="text-[13px]">Full Bộ PC TTG Gaming Kèm Màn Hình ( i5 14400F | 16GB DDR4 | RTX 5070 12GB OC | Màn hình 24 inch)</td>
+                                    <td class="font-bold text-[15px] text-red-600">45.990.000đ</td>
+                                    <td class="flex flex-col gap-[5px] items-center">
+                                        <span class="delivery-status p-[2px_5px] rounded-[5px] bg-cyan-200 max-w-[120px]">
+                                            <i class="fa-solid fa-truck-moving"></i> Đã giao hàng
+                                        </span>
+                                        <span class="text-[12px]">Bảo hành đến: <span class="font-bold">4/10/2027</span></span>
+                                    </td>
+                                    <td><a href="" class="js-see-more p-[5px] font-bold text-[13px] rounded-[5px] bg-cyan-200">Xem chi tiết</a></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+       </div>
+    </main>
+    <div class="fancybox__viewport inset-0 fixed z-99999 bg-black">
+        <div class="fancybox__slide flex items-center justify-center w-full h-full">
+            <div class="fancybox__content bg-white rounded-[10px]">
+                <div class="header-order__information flex justify-between items-center bg-[var(--color-secondary)] p-[15px_20px] text-white rounded-[9px_9px_0_0]">
+                    <div>
+                        <span class="font-bold p-[10px_5px]">Mã hóa đơn: HD001</span>
+                        <span>12/12/2026-14:00</span>
+                        <span>|</span>
+                        <span>Thanh toán: <span class="font-bold">VNPAY-QR (Đã thanh toán)</span></span>
+                    </div>
+                    <span class="delivery bg-[var(--color-primary)] p-[5px_25px] rounded-[30px]">
+                        <i class="fa-solid fa-truck-fast"></i> Đang giao hàng (Hỏa tốc 2H)
+                    </span>
+                </div>
+                <div class="order-information p-[15px_20px]">
+                    <div class="order-status">
+                        <div class="order-status__header uppercase text-[12px] font-bold">
+                            <i class="fa-solid fa-truck"></i> Tiến trình vận đơn hỏa tốc APEX Express (Awb: APX-EXP-889102)
+                        </div>
+                    </div>
+                    <div class="order-information">
+
+                    </div>
+                    <div class="footer-order">
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Support -->
+    <div class="global-support">
+        <div class="support-client">
+            <div class="container">
+                <div class="support-featured">
+                    <ul>
+                        <li>
+                            <i class="fa-solid fa-truck-fast"></i>
+                            <h3>GIAO HÀNG TOÀN QUỐC</h3>
+                            <P>Giao hàng trước, trả tiền sau COD</P>
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-box"></i>
+                            <h3>BẢO HÀNH TẬN NƠI</h3>
+                            <P>Trọn gói 36 tháng linh kiện</P>
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-arrow-rotate-left"></i>
+                            <h3>LỖI 1 ĐỔI 1</h3>
+                            <P>Đổi mới trong vòng 30 ngày</P>
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-credit-card"></i>
+                            <h3>THANH TOÁN TIỆN LỢI</h3>
+                            <P>Trả tiền mặt, chuyển khoản, trả góp 0%</P>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Icon Zalo button -->
+    <div id="floating-icon-10">
+        <a href="./index.html">
+            <img src="../Logo/zalo-icon.png" alt="Zalo" width="45px" height="45px">
+        </a>
+    </div>
+    <!-- Icon Messenger button -->
+    <div id="floating-icon-20">
+        <a href="./index.html">
+            <img src="../Logo/messenger-icon.png" alt="Zalo" width="45px" height="45px">
+        </a>
+    </div>
+   
+    <!--footer-->
+    <footer class="footer"></footer>
+    <script src="../script/render/footerWeb.js"></script>
+    <script src="../script/main.js"></script>
+    <script type="module" src="../script/render/headerWeb.js"></script>
+</body>
+</html>
