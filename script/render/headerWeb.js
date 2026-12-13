@@ -1,7 +1,27 @@
+import BASE_URL from '../config.js'
+import getData from '../fetch.js'
 import storage from "../util/storage.js";
 import "../util/cart.js";
 
 const login = storage.get('login');
+
+const CATEGORY_OPTIONS = [
+    ['', 'Tất cả danh mục'],
+    ['pcGaming', 'PC GAMING'],
+    ['pcWorkstation', 'PC WORKSTATION 2D 3D'],
+    ['pcGaming:PC AMD Gaming', 'PC AMD GAMING'],
+    ['pcMini', 'PC MINI'],
+    ['pcOffice', 'PC VĂN PHÒNG'],
+    ['pcAI', 'PC AI - TRÍ TUỆ NHÂN TẠO'],
+    ['computerComponents', 'Linh kiện máy tính'],
+    ['screen', 'Màn hình máy tính'],
+    ['gaminggear', 'Gaming Gear'],
+    ['laptop', 'LAPTOP'],
+];
+
+const categoryOptionsHTML = CATEGORY_OPTIONS
+    .map(([value, label]) => `<option value="${value}">${label}</option>`)
+    .join('');
 
 (function(){
     document.querySelector('.global-header').innerHTML = `
@@ -166,29 +186,11 @@ const login = storage.get('login');
                             <form class="search-bar-form" action="">
                                 <input class="search-bar-input" type="text" placeholder="Tìm kiếm sản phẩm...">
                                 <select class="category" aria-label="Danh mục tìm kiếm">
-                                    <option value="">Tất cả danh mục</option>
-                                    <option value="">PC GAMING</option>
-                                    <option value="">PC WORKSTATION 2D 3D</option>
-                                    <option value="">PC AMD GAMING</option>
-                                    <option value="">PC MINI</option>
-                                    <option value="">PC VĂN PHÒNG</option>
-                                    <option value="">PC AI - TRÍ TUỆ NHÂN TẠO</option>
-                                    <option value="">Linh kiện máy tính</option>
-                                    <option value="">Màn hình máy tính</option>
-                                    <option value="">Gaming Gear</option>
-                                    <option value="">Full Bộ PC Kèm Màn Hình</option>
-                                    <option value="">Loa máy tính</option>
-                                    <option value="">Phần mềm</option>
-                                    <option value="">LAPTOP</option>
-                                    <option value="">CARD MẠNG KHÔNG DÂY</option>
-                                    <option value="">PC GIẢ LẬP ẢO HÓA</option>
-                                    <option value="">OnSale</option>
+                                    ${categoryOptionsHTML}
                                 </select>
                                 <button class="search-bar-btn"><i class="fa-solid fa-magnifying-glass"></i></button>
                             </form>
-                            <div class="search-results" style="display: none;">
-                                <div class="search-results-list"></div>
-                            </div>
+                            <div class="search-results" style="display: none;"></div>
                             <ul class="search-tags">
                                 <li><a href="./index.html" class="transition-header-a__hover">PC Gaming</a></li>
                                 <li><a href="./index.html" class="transition-header-a__hover">Linh kiện máy tính</a></li>
@@ -2066,10 +2068,11 @@ const login = storage.get('login');
                 <form class="search-bar-form" action="">
                     <input class="search-bar-input" type="text" placeholder="Tìm kiếm sản phẩm...">
                     <select class="category" aria-label="Danh mục tìm kiếm">
-                        <option value="">Tất cả danh mục</option>
+                        ${categoryOptionsHTML}
                     </select>
                     <button class="search-bar-btn"><i class="fa-solid fa-magnifying-glass"></i></button>
                 </form>
+                <div class="search-results" style="display: none;"></div>
             </div>
 
             <div class="header-featured">
@@ -2118,6 +2121,7 @@ const login = storage.get('login');
             <div class="header-mobile-bottom">
                 <input type="text" name="" id="" placeholder="Tìm kiếm sản phẩm...">
                 <button><i class="fa-solid fa-magnifying-glass"></i></button>
+                <div class="search-results" style="display: none;"></div>
             </div>
         </div>
     `
@@ -2849,3 +2853,112 @@ function logout(){
     window.location.reload();
 }
 window.logout = logout;
+
+let allProducts = [];
+
+listSearchProduct();
+
+function listSearchProduct() {
+    const listApi = ['pcGaming', 'pcMini', 'pcWorkstation', 'pcAI', 'pcOffice', 'computerComponents', 'screen', 'laptop', 'gaminggear'];
+    getData(BASE_URL, ...listApi)
+        .then(data => {
+            allProducts = Object.entries(data).flatMap(([table, items]) =>
+                items.map(item => ({ ...item, table }))
+            );
+            renderSearch(); // nếu người dùng đã gõ trước khi data tải xong
+        });
+}
+
+const normalize = str =>
+    String(str ?? '')
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/đ/g, 'd')
+        .replace(/Đ/g, 'D')
+        .toLowerCase()
+        .trim();
+
+function filterProducts(keyword, categoryValue) {
+    const kw = normalize(keyword);
+    if (!kw) return [];
+
+    const [table, category] = categoryValue.split(':');
+
+    return allProducts.filter(item => {
+        if (table && item.table !== table) return false;
+        if (category && item.category !== category) return false;
+        return normalize(item.name).includes(kw);
+    });
+}
+
+/* ===== State dùng chung cho cả 3 thanh tìm kiếm ===== */
+const searchState = { keyword: '', category: '' };
+
+// Đồng bộ giá trị sang các input/select còn lại (bỏ qua phần tử đang gõ)
+function syncSearchFields(source) {
+    document.querySelectorAll('.search-bar-input').forEach(el => {
+        if (el !== source) el.value = searchState.keyword;
+    });
+    document.querySelectorAll('.category').forEach(el => {
+        if (el !== source) el.value = searchState.category;
+    });
+}
+
+// Chỉ hiện kết quả ở thanh đang active, các thanh khác ẩn
+function renderSearch() {
+    const hasKeyword = searchState.keyword.trim() !== '';
+    const items = hasKeyword
+        ? filterProducts(searchState.keyword, searchState.category)
+        : [];
+
+    const html = items.length
+        ? seachItem(items)
+        : `<p class="search-results-empty" style="padding: 12px;">Không tìm thấy sản phẩm phù hợp</p>`;
+
+    document.querySelectorAll('.search-results').forEach(box => {
+        box.innerHTML = hasKeyword ? html : '';
+        box.style.display = hasKeyword ? 'block' : 'none';
+    });
+}
+
+function handleSearch(e) {
+    const el = e.target;
+    if (!el.matches('.search-bar-input, .category')) return;
+
+    if (el.matches('.search-bar-input')) searchState.keyword = el.value;
+    else searchState.category = el.value;
+
+    syncSearchFields(el);
+    renderSearch();
+}
+
+// 'input' chạy cả khi gõ chữ lẫn khi đổi <select>
+document.addEventListener('input', handleSearch);
+
+// Focus lại vào thanh nào thì hiện kết quả ở thanh đó
+document.addEventListener('focusin', e => {
+    if (e.target.matches('.search-bar-input')) renderSearch();
+});
+
+// Click ra ngoài thì ẩn kết quả
+document.addEventListener('click', e => {
+    if (e.target.closest('.header-search, .header-mobile-bottom')) return;
+    document.querySelectorAll('.search-results').forEach(box => box.style.display = 'none');
+});
+
+// Chặn form submit làm reload trang
+document.addEventListener('submit', e => {
+    if (e.target.matches('.search-bar-form')) e.preventDefault();
+});
+
+function seachItem(items){
+    const fmt = n => Math.round(n).toLocaleString('vi-VN') + ' VNĐ';
+    return `<div class="search-results-list">
+            ${items.map( v => `
+                <a href="./productDetails.html?table=${v.table}&id=${v.id}" class="item">
+                    <p class="img"><img src="${v.imageList[0]}" width="60"></p>
+                    <div class="title"><p class="name">${v.name}</p><p class="price">${fmt(v.price + v.price*v.sale)}</p></div>
+                </a>`).join('')}
+            </div>
+            <a class="search-results-total">Xem tất cả <b>${items.length}</b> kết quả tìm được</a>`
+}
