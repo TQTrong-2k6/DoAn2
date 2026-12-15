@@ -9,6 +9,25 @@
     top: 76px;
     align-self: flex-start;
 }
+html{
+    scroll-behavior: smooth;
+}
+#infoCustomer,
+#changePass,
+#orderHistory{
+    scroll-margin-top: 76px;
+}
+
+.link-interface{
+    transition: background-color .2s, color .2s;
+}
+.link-interface.active{
+    background-color: var(--color-primary);
+    color: white;
+}
+.link-interface.active a{
+    color: white;
+}
 .link-interface{
     display: block;
     padding: 10px 5px;
@@ -35,13 +54,73 @@
     border: 0;
     padding: 5px;
 }
-.fancybox__viewport{
+
+.fancybox__viewport {
     font-size: 15px;
-    
-    background: rgba(0, 0, 0, 0.8)
+    background: rgba(0, 0, 0, 0.8);
+    opacity: 0;
+    visibility: hidden;
+    overflow: hidden;
+    pointer-events: none;
+    overscroll-behavior: none;
+    touch-action: none;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
 }
-.fancybox__content{
-    width: 1200px;
+
+.fancybox__viewport.active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+.fancybox__slide {
+    padding: 20px;
+    overflow: hidden;
+}
+
+.fancybox__content {
+    width: auto;
+    max-height: calc(100vh - 40px);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transform: translateY(20px);
+    opacity: 0;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.fancybox__viewport.active .fancybox__content {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+.header-order__information,
+.order-information h2 {
+    flex-shrink: 0;
+}
+
+.order-information {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.order-table-wrapper {
+    max-height: 65vh;
+    overflow: auto;
+    overscroll-behavior: contain;
+}
+
+.order-table-wrapper table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.order-table-wrapper .header-list {
+    position: sticky;
+    top: 0;
+    z-index: 2;
 }
 .delivery i{
     animation: slip 1.5s ease-in-out infinite;
@@ -53,4 +132,15 @@
     50%{
         transform: translateX(0);
     }
+}
+.header-list{
+    background-color: var(--color-primary);
+    color: white;
+}
+.form-message{
+    color: red;
+    font-size: 11px;
+}
+.link-product:hover{
+    color: var(--color-primary);
 }

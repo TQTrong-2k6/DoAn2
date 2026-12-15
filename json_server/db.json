@@ -3,9 +3,10 @@
     {
       "fullname": "Nguyễn Minh Vũ",
       "phoneNo": "0987654321",
-      "email": "123@gmail.com",
-      "password": "123456a",
-      "id": "jCQbM-1deDY"
+      "email": "choquanly@gmail.com",
+      "password": "12345a",
+      "id": "jCQbM-1deDY",
+      "gender": "male"
     },
     {
       "fullname": "Nguyễn Tiến Hiếu",
@@ -21743,6 +21744,87 @@
     }
   ],
   "bill": [
+    {
+      "idUser": "jCQbM-1deDY",
+      "customer": {
+        "name": "Nguyễn Tiến Hiếu",
+        "mobile": "0987654321",
+        "email": "313123as@gmail.com",
+        "address": "Hưng Yên",
+        "province": "Hưng Yên",
+        "district": "",
+        "note": "đâsdsadsa"
+      },
+      "items": [
+        {
+          "id": "8",
+          "table": "pcMini",
+          "name": "PC MINI TTG i7 14700KF - RTX 5060 Ti 16GB BLACK",
+          "image": "../Product Image/PCMini/PC MINI TTG GAMING PRO i7 14700F - RTX 5070 12GB/1.jpg",
+          "price": 10797999.999999998,
+          "quantity": 2,
+          "guarantee": "36"
+        },
+        {
+          "id": "56",
+          "table": "pcGaming",
+          "name": "PC TTG VISION GAMING LUXURY RYZEN 9 7800X3D - RTX 5070 12GB OC BLACK",
+          "image": "../Product Image/PCGaming/PC TTG VISION GAMING LUXURY RYZEN 7 7800X3D - RTX 5070 12GB OC BLACK/1.jpg",
+          "price": 44995000,
+          "quantity": 1,
+          "guarantee": "36"
+        },
+        {
+          "id": "3",
+          "table": "screen",
+          "name": "Màn Hình LG 22U401A-B (21.5 inch - VA - FHD - 100Hz - 1ms)",
+          "image": "../Product Image/Screen/Màn Hình LG 22U401A-B (21.5 inch - VA - FHD - 100Hz - 1ms)/1.jpg",
+          "price": 2079200,
+          "quantity": 1,
+          "guarantee": "36"
+        }
+      ],
+      "total": 68670200,
+      "status": "Chờ xác nhận",
+      "createdAt": "2026-12-15T04:48:41.175Z",
+      "id": "4EvfOMzPY0Q"
+    },
+    {
+      "idUser": "jCQbM-1deDY",
+      "customer": {
+        "name": "Nguyễn Minh Vũ",
+        "mobile": "0987654321",
+        "email": "tqtrong2k6@gmail.com",
+        "address": "Thuận Thành",
+        "province": "Bắc Ninh",
+        "district": "",
+        "note": "dsadsadsa"
+      },
+      "items": [
+        {
+          "id": "3",
+          "table": "pcOffice",
+          "name": "PC OFFICE i3 13400F - RAM 16GB - RTX 3050 6GB - Kèm Màn hình - Windows 11 Pro",
+          "image": "../Product Image/PCOffice/PC OFFICE i5 10400F - RAM 16GB - RTX 3050 6GB - Kèm Màn hình - Windows 11 Pro/1.jpg",
+          "price": 21610600,
+          "quantity": 1,
+          "guarantee": "36"
+        },
+        {
+          "id": "2",
+          "table": "computerComponents",
+          "name": "Card màn hình ASUS ROG ASTRAL RTX 5090 32GB GAMING WHITE OC",
+          "image": "../Product Image/ComputerComponent/Card màn hình ASUS ROG ASTRAL RTX 5090 32GB GAMING WHITE OC/1.jpg",
+          "price": 219000000,
+          "quantity": 1,
+          "guarantee": "36"
+        }
+      ],
+      "total": 240610600,
+      "status": "Chờ xác nhận",
+      "createdAt": "2026-12-15T05:37:32.768Z",
+      "id": "PQGvwjvC1k0"
+    }
   ],
   "$schema": "./node_modules/json-server/schema.json"
 }
