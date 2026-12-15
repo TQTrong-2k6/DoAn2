@@ -4,7 +4,7 @@ import { attach, connect } from "../store.js";
 import invoiceManagement, {
     pagination, lowStockCount, outOfStockCount, eolCount, inventoryValue,
     PAGE_SIZE, STATUS_LABEL, getStatus, formatPrice, esc, parseQuery
-} from "../component/InvoiceManagement.js"
+} from "../component/ProductManagement.js"
 
 /* =====================================================================
  * 1. LỌC / TÌM KIẾM / PHÂN TRANG: đổi URL -> dispatch('setQuery')
