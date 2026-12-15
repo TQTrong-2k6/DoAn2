@@ -116,7 +116,9 @@
                     const login = {
                         idUser: users[0].id,
                         isLoggedIn: true,
-                        user: users[0].fullname
+                        user: users[0].fullname,
+                        email: users[0].email,
+                        phoneNo: users[0].phoneNo
                     }
                     storage.set('login', login)
                     window.location.href = './index.html';
