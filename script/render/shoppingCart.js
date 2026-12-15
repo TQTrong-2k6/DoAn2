@@ -119,9 +119,9 @@ function removeProduct(row){
     const { id, table } = control.dataset;
 
     const cart = getCart().filter(v => !isSame(v, id, table));
-    saveCart(cart);      // rỗng thì tự xóa 'cart' khỏi localStorage
+    saveCart(cart);  // rỗng thì tự xóa 'cart' khỏi localStorage
 
-    row.remove();        // xóa dòng khỏi giao diện
+    row.remove(); // xóa dòng khỏi giao diện
 
     if (cart.length === 0) {
         renderEmpty();
@@ -152,8 +152,8 @@ async function order(values){
     if (errors.length) return;
 
     const bill = {
+        idUser: getUser().idUser,
         customer: {
-            idUser: getUser().idUser,
             name: values['user_info[name]'].trim(),
             mobile: values['user_info[mobile]'].trim(),
             email: values['user_info[email]'].trim(),
