@@ -48,7 +48,10 @@ function Validator(formSelector){
                 const otherValue = $(selector).value;
                 return value === otherValue ? undefined : 'Mật khẩu không trùng khớp';
             }
-        }
+        },
+        phone: value => {
+            return /^(0|\+84)\d{9}$/.test(value) ? undefined : 'Số điện thoại không hợp lệ'
+        },
     };
 
     //Lấy ra form element trong DOM theo `formSelector`
@@ -97,6 +100,8 @@ function Validator(formSelector){
         let errorMessage; 
 
         for(let rule of rules){
+            if(!e.target.value && rule !== ValidatorRule.required) continue;
+
             errorMessage =  rule(e.target.value);
             if(errorMessage) break;
         }
@@ -154,7 +159,7 @@ function Validator(formSelector){
                 const formValues = Array.from(enableInputs).reduce((values, input) => {
                     switch(input.type){
                         case 'radio':
-                            values[input.name] = formElement.querySelector(`input[name="${input.name}"]:checked`).value;
+                            values[input.name] = formElement.querySelector(`input[name="${input.name}"]:checked`)?.value ?? '';
                             break;
                         case 'checkbox':
                             if(!input.matches(':checked')){
