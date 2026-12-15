@@ -2850,7 +2850,7 @@ const categoryOptionsHTML = CATEGORY_OPTIONS
 
 function logout(){
     storage.remove('login')
-    window.location.reload();
+    window.location.href = './index.html';
 }
 window.logout = logout;
 
