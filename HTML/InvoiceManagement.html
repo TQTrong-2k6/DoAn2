@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản lý hóa đơn</title>
+    <link rel="stylesheet" href="../style/bootstrap/css/bootstrap.min.css">
+    <link rel="stylesheet" href="../style/global.css">
+    <link rel="stylesheet" href="../style/Manage.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-lg">
+            <div class="container-fluid">
+                <a class="navbar-brand" href=""><img src="../Logo/LogoWebsite.png" width="150" alt=""></a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"><i class="fa-solid fa-bars"></i></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="InvoiceManagement.html" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            Quản trị hàng hóa
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="InvoiceManagement.html">Sản phẩm & linh kiện</a></li>
+                            <li><a class="dropdown-item" href="#">Nhà cung cấp</a></li>
+                            <li><a class="dropdown-item" href="#">Nhập hàng</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="#">Hóa đơn bán</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="#">Báo cáo tồn & doanh số</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="PersonnelManagement.html">Thiết lập & phân quyền</a>
+                    </li>
+                </ul>
+                <form class="d-flex search" role="search">
+                    <input class="textSeach" type="search" placeholder="Nhập nội dung cần tìm" aria-label="Search"/>
+                    <button class="btn-search" type="submit"><i class="fa-solid fa-magnifying-glass"></i></button>
+                </form>
+                </div>
+            </div>
+        </nav>
+    </header>
+    <!-- Main content -->
+    <main class="manager">
+        <div class="container">
+            <div class="header-from personnel-management">
+                <div class="header-main">
+                    <div class="from-manage"><h1>Quản lý hóa đơn</h1></div>
+                    <div class="control">
+                        <button class="add-new"><i class="fa-regular fa-square-plus"></i> Tạo hóa đơn</button>
+                    </div>
+                </div>
+                <div class="header-info personnel-management__from-header">
+                    <div class="header-info__manager">
+                        <div class="header-titel">
+                            <h3 class="titel">Hóa đơn chờ xác nhận</h3>
+                            <div class="header-icon" style="background-color: rgb(229, 231, 235)">
+                                <i class="fa-solid fa-rectangle-list"></i>
+                            </div>
+                        </div>
+                        <div class="body-info__header">
+                            <span class="info-text js-inventory-alert">10</span>
+                            <span style="color: rgb(0, 88, 188); font-size: 9px; font-weight: 500;">Hóa đơn</span>
+                        </div>
+                    </div>
+                    <div class="header-info__manager">
+                        <div class="header-titel">
+                            <h3 class="titel">Tổng hóa đơn</h3>
+                            <div class="header-icon" style="background-color: rgb(216, 226, 255);">
+                                <i class="fa-solid fa-shield"></i>
+                            </div>
+                        </div>
+                        <div class="body-info__header">
+                            <span class="info-text js-out-of-stock">10</span>
+                            <span style="color: rgb(0, 88, 188); font-size: 9px; font-weight: 500;">Hóa đơn</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="filter">
+                <div class="filter-list">
+                    <select name="" id="" class="filter-computer-components filter-list__product">
+                        <option value="">Tất cả hóa đơn</option>
+                        <option value="Chờ xác nhận">Chờ xác nhận</option>
+                        <option value="Đang lắp đặt">Đang lắp đặt</option>
+                        <option value="Giao hàng thành công">Giao hàng thành công</option>
+                    </select>
+                </div>
+                <div class="filter-list">
+                    <select name="" id="" class="filter-computer-components filter-list__product">
+                        <option value="">Phương thức thanh toán</option>
+                        <option value="Tiền mặt">Tiền mặt</option>
+                        <option value="Chuyển khoản">Chuyển khoản</option>
+                        <option value="Trả góp">Trả góp</option>
+                    </select>
+                </div>
+                <button class="reset-filter"><i class="fa-solid fa-rotate-left"></i> Đặt lại bộ lọc</button>
+            </div>
+            <div class="list-info" style="border-radius: 10px 10px 0 0;">
+                <table class="manager-invoice">
+                    
+                </table>
+                <div class="pagination-list"></div>
+            </div>
+        </div>
+    </main>
+
+    <div class="fancybox__viewport inset-0 hidden">
+        <div class="fancybox__slide has-inline has-close-btn is-selected is-done">
+            <div class="view-edit fancybox__content">
+                
+            </div>
+        </div>
+    </div>
+    
+    <script src="../style/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script type="module" src="../script/render/InvoiceManagement.js"></script>
+</body>
+</html>

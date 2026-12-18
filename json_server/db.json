@@ -21785,7 +21785,7 @@
         }
       ],
       "total": 68670200,
-      "status": "Chờ xác nhận",
+      "status": "Giao hàng thành công",
       "createdAt": "2026-12-15T04:48:41.175Z",
       "id": "4EvfOMzPY0Q"
     },
@@ -21821,7 +21821,7 @@
         }
       ],
       "total": 240610600,
-      "status": "Chờ xác nhận",
+      "status": "Đã hủy",
       "createdAt": "2026-12-15T05:37:32.768Z",
       "id": "PQGvwjvC1k0"
     }
