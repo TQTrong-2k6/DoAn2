@@ -101,7 +101,7 @@ function renderProducts(items) {
     }).join('')
 }
 
-function invoiceManagement(data) {
+function productManagement(data) {
     const { items } = queryProducts(data.products || [], data.query)
     return html`
         <colgroup>
@@ -132,7 +132,7 @@ function invoiceManagement(data) {
     `
 }
 
-export default connect(state => state)(invoiceManagement)
+export default connect(state => state)(productManagement)
 
 /* =====================================================================
  * 3. COMPONENT: phân trang (render vào .pagination-list)

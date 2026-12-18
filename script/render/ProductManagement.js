@@ -1,7 +1,7 @@
 import BASE_URL from '../config.js'
 import getData, { addData, updateData, patchData } from "../fetch.js";
 import { attach, connect } from "../store.js";
-import invoiceManagement, {
+import productManagement, {
     pagination, lowStockCount, outOfStockCount, eolCount, inventoryValue,
     PAGE_SIZE, STATUS_LABEL, getStatus, formatPrice, esc, parseQuery
 } from "../component/ProductManagement.js"
