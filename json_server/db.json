@@ -21826,5 +21826,36 @@
       "id": "PQGvwjvC1k0"
     }
   ],
+  "stockIn": [
+    {
+      "emplName": "Nguyễn Minh Vũ",
+      "supplier": "Công ti TNHH Minh Vũ Store",
+      "items": [
+        {
+          "id": "3",
+          "table": "pcOffice",
+          "name": "PC OFFICE i3 13400F - RAM 16GB - RTX 3050 6GB - Kèm Màn hình - Windows 11 Pro",
+          "image": "../Product Image/PCOffice/PC OFFICE i5 10400F - RAM 16GB - RTX 3050 6GB - Kèm Màn hình - Windows 11 Pro/1.jpg",
+          "price": 21610600,
+          "quantity": 12,
+          "guarantee": "36"
+        },
+        {
+          "id": "2",
+          "table": "computerComponents",
+          "name": "Card màn hình ASUS ROG ASTRAL RTX 5090 32GB GAMING WHITE OC",
+          "image": "../Product Image/ComputerComponent/Card màn hình ASUS ROG ASTRAL RTX 5090 32GB GAMING WHITE OC/1.jpg",
+          "price": 219000000,
+          "quantity": 121,
+          "guarantee": "36"
+        }
+      ],
+      "total": 240610600,
+      "totalQuantity": 133,
+      "status": "Đã hủy",
+      "createdAt": "2026-12-15T05:37:32.768Z",
+      "id": "HDN-0001"
+    }
+  ],
   "$schema": "./node_modules/json-server/schema.json"
 }
