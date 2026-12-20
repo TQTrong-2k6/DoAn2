@@ -638,3 +638,65 @@ body{
 .pv-table.pv-items tr.pv-sum td { 
     text-align: right; 
 }
+
+
+
+/* ===== Chọn kiểu báo cáo (Tháng / Quý / Năm) ===== */
+.filter-list[hidden] { display: none !important; }
+.report-view { display: inline-flex; border: 1px solid #d1d5db; border-radius: 8px; overflow: hidden; background: #fff; }
+.report-view__btn { border: 0; background: #fff; padding: 8px 18px; cursor: pointer; font: inherit; }
+.report-view__btn + .report-view__btn { border-left: 1px solid #d1d5db; }
+.report-view__btn:hover { background: #f3f4f6; }
+.report-view__btn.is-active { background: rgb(0, 54, 60); color: #fff; }
+
+/* ===== Khung nội dung ===== */
+.report-grid { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 16px; margin-top: 16px; }
+@media (max-width: 992px) { .report-grid { grid-template-columns: 1fr; } }
+.report-panel { background: #fff; border-radius: 10px; padding: 16px 18px; box-shadow: 0 1px 3px rgba(0, 0, 0, .08); }
+.revenue-detail-panel { margin-top: 16px; margin-bottom: 24px; }
+.rv-title { font-size: 16px; margin: 0 0 4px; }
+.rv-title small { font-size: 13px; font-weight: 400; color: #6b7280; margin-left: 6px; }
+.rv-sub { color: #6b7280; font-size: 13px; margin-bottom: 8px; }
+.rv-empty { padding: 40px 0; text-align: center; color: #6b7280; }
+.rv-up { color: #1a7f37; }
+.rv-down { color: #d93025; }
+
+/* ===== Biểu đồ cột ===== */
+.rv-svg { width: 100%; height: auto; display: block; }
+.rv-grid-line { stroke: #e5e7eb; stroke-width: 1; }
+.rv-axis { font-size: 11px; fill: #6b7280; }
+.rv-axis.is-sel { fill: rgb(0, 54, 60); font-weight: 700; }
+.rv-val { font-size: 10px; fill: #374151; font-weight: 600; }
+.rv-bar { fill: #9fb8bb; transition: fill .15s; }
+.rv-bar.is-sel { fill: rgb(0, 54, 60); }
+.rv-hit { fill: transparent; cursor: pointer; }
+.rv-col:hover .rv-bar { fill: rgb(0, 130, 140); }
+.rv-legend { display: flex; align-items: center; gap: 6px; font-size: 12px; color: #6b7280; margin-top: 6px; }
+.rv-dot { width: 10px; height: 10px; border-radius: 2px; background: #9fb8bb; display: inline-block; margin-left: 10px; }
+.rv-dot.is-sel { background: rgb(0, 54, 60); margin-left: 0; }
+
+/* ===== Sản phẩm bán chạy ===== */
+.rv-top { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+.rv-top li { display: flex; align-items: center; gap: 10px; }
+.rv-top img, .rv-noimg { width: 44px; height: 44px; border-radius: 6px; object-fit: cover; flex-shrink: 0; background: #f3f4f6; }
+.rv-rank { width: 22px; height: 22px; border-radius: 50%; background: #e5e7eb; color: #374151; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.rv-rank--1 { background: #fbbf24; color: #fff; }
+.rv-rank--2 { background: #9ca3af; color: #fff; }
+.rv-rank--3 { background: #d97706; color: #fff; }
+.rv-top__info { min-width: 0; flex: 1; }
+.rv-top__name { font-size: 13px; font-weight: 500; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.rv-top__meta { font-size: 12px; color: #6b7280; margin: 2px 0 4px; }
+.rv-top__bar { height: 5px; border-radius: 3px; background: #e5e7eb; overflow: hidden; }
+.rv-top__bar span { display: block; height: 100%; background: rgb(0, 54, 60); border-radius: 3px; }
+
+/* ===== Bảng chi tiết ===== */
+.rv-scroll { max-height: 420px; overflow: auto; margin-top: 8px; }
+.rv-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.rv-table th, .rv-table td { padding: 9px 12px; border-bottom: 1px solid #e5e7eb; text-align: left; }
+.rv-table thead th { position: sticky; top: 0; background: rgb(0, 54, 60); color: #fff; font-weight: 600; z-index: 1; }
+.rv-table .num { text-align: right; white-space: nowrap; }
+.rv-table tfoot td { font-weight: 700; background: #f6f8f8; }
+.rv-row { cursor: pointer; }
+.rv-row:hover { background: #f3f8f8; }
+.rv-share { display: inline-block; width: 70px; height: 6px; background: #e5e7eb; border-radius: 3px; vertical-align: middle; margin-right: 6px; overflow: hidden; }
+.rv-share span { display: block; height: 100%; background: rgb(0, 130, 140); }
