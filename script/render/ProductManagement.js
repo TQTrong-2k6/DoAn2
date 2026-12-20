@@ -385,7 +385,7 @@ function renderProduct(list) {
     const products = Object.values(list).find(v => Array.isArray(v)) || [];
 
     dispatch('addProducts', products.flat())
-    attach(invoiceManagement, '.products-list')
+    attach(productManagement, '.products-list')
     attach(pagination, '.pagination-list')
     attach(lowStockCount, '.js-inventory-alert')
     attach(outOfStockCount, '.js-out-of-stock')
