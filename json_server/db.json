@@ -21824,6 +21824,51 @@
       "status": "Đã hủy",
       "createdAt": "2026-12-15T05:37:32.768Z",
       "id": "PQGvwjvC1k0"
+    },
+    {
+      "idUser": "jCQbM-1deDY",
+      "customer": {
+        "name": "Nguyễn Trọng Tuấn",
+        "mobile": "0987654321",
+        "email": "313123as@gmail.com",
+        "address": "Hưng Yên",
+        "province": "Đắk Lắk",
+        "district": "",
+        "note": "fdasdasdsa"
+      },
+      "items": [
+        {
+          "id": "8",
+          "table": "pcMini",
+          "name": "PC MINI TTG i7 14700KF - RTX 5060 Ti 16GB BLACK",
+          "image": "../Product Image/PCMini/PC MINI TTG GAMING PRO i7 14700F - RTX 5070 12GB/1.jpg",
+          "price": 10797999.999999998,
+          "quantity": 1,
+          "guarantee": "36"
+        },
+        {
+          "id": "4",
+          "table": "screen",
+          "name": "Màn hình Gaming Samsung Odyssey G40B LS25BG400EEXXV 25 inch",
+          "image": "../Product Image/Screen/Màn hình Gaming Samsung Odyssey G40B LS25BG400EEXXV 25 inch/1.jpg",
+          "price": 4367220,
+          "quantity": 1,
+          "guarantee": "36"
+        },
+        {
+          "id": "4",
+          "table": "computerComponents",
+          "name": "Card màn hình Colorful GeForce RTX 4050 Gaming DUO 8GB",
+          "image": "../Product Image/ComputerComponent/Card màn hình Colorful GeForce RTX 5050 Gaming DUO 8GB/2.jpg",
+          "price": 11030800,
+          "quantity": 1,
+          "guarantee": "36"
+        }
+      ],
+      "total": 26196020,
+      "status": "Đã hủy",
+      "createdAt": "2026-12-22T08:31:09.019Z",
+      "id": "2I-G5U87jCk"
     }
   ],
   "stockIn": [

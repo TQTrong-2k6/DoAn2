@@ -6,7 +6,7 @@ import storage from '../util/storage.js';
 import '../validator.js';
 
 const $ = document.querySelector.bind(document);
-
+let currentInvoiceId = null //đơn hàng đang được xem chi tiết
 const user = storage.get('login')
 
 async function getInvoice(){
@@ -46,7 +46,7 @@ function showFieldError(selector, message) {
 
 const infoForm = new Validator('#register-form');
 
-infoForm.onSubmit = async data => {
+infoForm.onSubmit = async data => {//sửa thông tin cá nhân
     try {
         // Lấy dữ liệu hiện tại để so sánh
         const res = await fetch(`${BASE_URL}users/${user.idUser}`);
@@ -114,7 +114,7 @@ passForm.onSubmit = async data => { // đổi mật khẩu
     }
 };
 
-document.addEventListener('click', e => {
+document.addEventListener('click', e => {// bắt sự kiện click
     if(e.target.closest('.js-logout')){
         if(confirm('Bạn có chắc chắn muốn đăng xuất không?')){
             storage.remove('login');
@@ -125,6 +125,12 @@ document.addEventListener('click', e => {
 
     if(e.target.closest('.js-see-more')){
         handleEvenClickSeeMore(e.target)
+        return;
+    }
+    
+    const cancelBtn = e.target.closest('.js-cancel-order')
+    if(cancelBtn){
+        cancelOrder(cancelBtn.getAttribute('data-id'))
         return;
     }
 
@@ -141,6 +147,19 @@ async function handleEvenClickSeeMore(e){//event click xem chi tiết hóa đơn
     $('.fancybox__viewport').classList.add('active');
 }
 
+async function cancelOrder(id){//hủy đơn hàng
+    if(!confirm('Bạn có chắc chắn muốn hủy đơn hàng này không?')) return
+
+    try {
+        await patchData(BASE_URL, 'bill', id, { status: 'Đã hủy' })
+        alert('Hủy đơn hàng thành công')
+        dispatch('addProducts', await getInvoice())             // cập nhật lại bảng đơn hàng
+        $('.fancybox__viewport').classList.remove('active')     // đóng khung chi tiết
+    } catch (err) {
+        console.error(err)
+        alert('Có lỗi xảy ra, vui lòng thử lại')
+    }
+}
 
 const navLinks = [...document.querySelectorAll('.display-nav a[href^="#"]')];
 const sections = navLinks.map(a => $(a.getAttribute('href')));
@@ -154,7 +173,6 @@ function setActiveNav() {
     });
 
     // Cuộn xuống tận đáy thì luôn chọn mục cuối
-    // (vùng cuối có thể quá ngắn nên không bao giờ chạm tới OFFSET)
     if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) {
         current = sections[sections.length - 1].id;
     }

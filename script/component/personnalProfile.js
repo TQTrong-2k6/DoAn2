@@ -75,7 +75,10 @@ export function invoiceDetails(invoice){
             </span>
         </div>
         <div class="order-information pb-[8px]">
-            <h2 class="p-[15px_10px] text-[17px]">Tên người nhận: <span class="font-bold">${invoice.customer.name}</span></h2>
+            <h2 class="p-[15px_10px] text-[17px] flex justify-between"><span>Tên người nhận: <span class="font-bold">${invoice.customer.name}</span></span>
+                ${["Giao hàng thành công", "Đã hủy"].includes(invoice.status) ? ''
+                    : `<span class="bg-red-500 p-[6px] text-[15px] rounded-[5px] cursor-pointer js-cancel-order" data-id="${invoice.id}">Hủy đơn hàng</span>`}
+            </h2>
             <div class="order-table-wrapper">
                 <table dir="ltr" style="margin-left: auto; margin-right: auto;" cellspacing="0" cellpadding="0">
                     <colgroup>
